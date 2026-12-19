@@ -11,7 +11,7 @@
  //adding semicolon is neccessary in calling
  main()is as always important
  //access modifiers
- public,private,protected default
+ public,private,protected,default
  later discussed   NAming convention
  pascal case convention
  first letter is always capital in each word even if they are connected
