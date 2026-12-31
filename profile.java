@@ -51,6 +51,7 @@ public class profile{
         Scanner input = new Scanner(System.in);
         System.out.println("Enter a operation to perform arthimatic operation");
         char op = input.next().charAt(0);
+        input.nextLine();
         System.out.println("Enter two number to perform operation on");
         int first = input.nextInt();
         int second = input.nextInt();
@@ -65,7 +66,7 @@ public class profile{
               System.out.printf("The result is %d\n",first*second);
               break;
             case '/':
-              System.out.printf("The result is .2%f%\n",first/second);
+              System.out.printf("The result is %.2f\n",(float)first/second);
               break;
             default :
               System.out.println("Enter a valid operation");  
