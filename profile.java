@@ -1,6 +1,24 @@
 import java.util.Scanner;
 public class profile{
     public static void main(String[] args) {
+        System.out.printf("Enter the function u want to call");
+        Scanner input = new Scanner(System.in);
+        System.out.println("1 for for profile ");
+        System.out.println("2 for calculator");
+        int choice = input.nextInt();
+        if(choice == 1){
+            profile();
+        }
+        else if(choice == 2){
+            calculator();
+        }
+        else{
+            System.out.println("Enter a valid choice");
+        }
+
+    }
+
+    public static void profile(){
         System.out.println("Enter yoour name ");
         Scanner input = new Scanner(System.in);
         final String name = input.nextLine();
@@ -19,6 +37,10 @@ public class profile{
         else{
             System.out.println("This marks is not good");
         }
+    }
+
+    public static void calculator(){
+        Scanner input = new Scanner(System.in);
         System.out.println("Enter a operation to perform arthimatic operation");
         char op = input.next().charAt(0);
         System.out.println("Enter two number to perform operation on");
@@ -35,10 +57,11 @@ public class profile{
               System.out.printf("The result is %d\n",first*second);
               break;
             case '/':
-              System.out.printf("The result is .2%f\n",first/second);
+              System.out.printf("The result is .2%f%\n",first/second);
             default :
               System.out.println("Enter a valid operation");  
         } 
 
+        
     }
 }
