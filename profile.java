@@ -5,12 +5,20 @@ public class profile{
         Scanner input = new Scanner(System.in);
         System.out.println("1 for for profile ");
         System.out.println("2 for calculator");
+        System.out.println("3 for clasification of number");
+        System.out.println("4 for palindrome and armstrong checking");
         int choice = input.nextInt();
         if(choice == 1){
             profile();
         }
         else if(choice == 2){
             calculator();
+        }
+        else if(choice == 3){
+            classify();
+        }
+        else if(choice == 4){
+            palindrome();
         }
         else{
             System.out.println("Enter a valid choice");
@@ -58,10 +66,70 @@ public class profile{
               break;
             case '/':
               System.out.printf("The result is .2%f%\n",first/second);
+              break;
             default :
               System.out.println("Enter a valid operation");  
-        } 
-
-        
+        }       
     }
+
+    public static void classify(){
+        System.out.println("Enter a integer to find it whether it is positive or negative");
+        Scanner input = new Scanner(System.in);
+        int Integer = input.nextInt();
+        if(Integer < 0){
+            System.out.printf("It is a negative number\n");
+            if(Integer % 2 == 0)
+            {
+                System.out.printf("It is a even number");
+            }else{
+                System.out.printf("It is odd number");
+            }
+        }
+        else if(Integer == 0){
+            System.out.printf("IT is a zero number and even number");
+        }else{
+            System.out.printf("It is a positive number");
+            if(Integer % 2 == 0){
+                System.out.printf("IT is a even number");
+            }
+            else{
+                System.out.printf("It is a odd  number");
+            }
+        }
+    }
+     public static void palindrome(){
+        System.out.printf("Enter a number to check for palindrome");
+        Scanner input = new Scanner(System.in);
+        int number = input.nextInt();
+        int org = number,reverse=0,arm=0;
+        int sumdigits= 0;
+        for(;number != 0;){
+            reverse = (reverse*10)+(number%10);
+            sumdigits += number%10;
+            number /= 10;
+            arm++;
+        }
+        number = org;
+        int armsum = 0;
+        int a = arm;
+        for(;arm != 0;arm--){
+            armsum += (int)Math.pow(number%10,a);
+            number /= 10;
+        }
+        boolean con; 
+        if(reverse == org){
+            con = true;
+        }
+        else{
+            con = false;
+        }
+        boolean con2 = false;
+        if(armsum == org){
+            con2 = true;
+        }
+        System.out.printf("Sum is : %d\n",sumdigits);
+        System.out.printf("Reverse is : %d\n",reverse);
+        System.out.printf("Palindrome Status : %b\n",con);
+        System.out.printf("Armstrong Status : %b",con2);
+     }
 }
